@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax calculator</title>
+<style>
+body{margin:0;background:#e7f3ef;color:#102a26;font:1rem/1.5 system-ui,sans-serif;padding:1rem}
+main{max-width:36rem;margin:auto;background:#fff;border-radius:18px;padding:1.5rem}
+h1{margin:0;color:#0b6b57}
+label{display:block;margin:.8rem 0;font-weight:700}
+input,select,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;border:1px solid #b6d4cb;border-radius:8px;background:#fff;color:inherit}
+button{background:#0b6b57;color:#fff;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+td{padding:.4rem 0;border-bottom:1px solid #dcebe6}
+td+td{text-align:right}
+tr:last-child{font-weight:700;font-size:1.15rem}
+small{display:block;margin-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Tax calculator</h1>
+<p>Estimate yearly income tax on salary.</p>
+<form id="form">
+  <label>Country <select id="country"></select></label>
+  <label>State or region <select id="region"></select></label>
+  <label>Yearly salary <input id="income" type="number" min="0" step="any" required></label>
+  <label id="rateBox">State tax rate % (flat estimate) <input id="rate" type="number" min="0" max="100" step="any"></label>
+  <div id="custom">
+    <label>Tax-free allowance <input id="allow" type="number" min="0" step="any" value="0"></label>
+    <label>Slabs, one per line as "upper limit, rate %". Limits apply after the allowance. Leave the last limit empty.
+      <textarea id="slabs" rows="4">10000, 10
+50000, 20
+, 30</textarea></label>
+  </div>
+  <button>Calculate tax</button>
+</form>
+<div id="out" role="status"></div>
+<small id="note"></small>
+<small>This is an estimate, not tax advice. It leaves out social security, National Insurance, credits and most deductions. Check your official tax authority before filing.</small>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
